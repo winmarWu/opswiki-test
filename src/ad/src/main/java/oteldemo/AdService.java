@@ -53,7 +53,7 @@ public final class AdService {
   private static final Logger logger = LogManager.getLogger(AdService.class);
 
   @SuppressWarnings("FieldCanBeLocal")
-  private static final int MAX_ADS_TO_SERVE = 2;
+  private static final int MAX_ADS_TO_SERVE = 5;
 
   private Server server;
   private HealthStatusManager healthMgr;
@@ -329,4 +329,10 @@ public final class AdService {
     service.start();
     service.blockUntilShutdown();
   }
+
+  // CodeGraph test: new method added for impact analysis
+  public String getAdServiceMetadata() {
+    return "AdService v2.0 - enhanced targeting";
+  }
+
 }

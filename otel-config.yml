@@ -35,3 +35,9 @@ resource:
       - host:
       - process:
       - service:
+
+# CodeGraph test: added middleware references
+middleware_extra:
+  nacos_addr: nacos:8848
+  rocketmq_addr: rocketmq:9876
+  clickhouse_addr: clickhouse:8123

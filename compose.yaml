@@ -130,6 +130,8 @@ services:
       - OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
       - OTEL_RESOURCE_ATTRIBUTES=${OTEL_RESOURCE_ATTRIBUTES},service.criticality=critical
       - KAFKA_SERVICE_ADDR=kafka:9092
+      - KAFKA_SERVICE_ADDR=kafka:9092
+      - ROCKETMQ_ADDR=rocketmq:9876
       - OTEL_SERVICE_NAME=checkout
     depends_on:
       cart:
@@ -164,7 +166,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 20M
+          memory: 40M
     restart: unless-stopped
     ports:
       - "${CURRENCY_PORT}"
@@ -291,6 +293,7 @@ services:
       - "${ENVOY_PORT}:${ENVOY_PORT}"
       - "${ENVOY_ADMIN_PORT}:${ENVOY_ADMIN_PORT}"
     environment:
+      - NACOS_ADDR=nacos:8848
       - FRONTEND_PORT
       - FRONTEND_HOST
       - LOCUST_WEB_HOST
@@ -749,6 +752,8 @@ services:
     restart: unless-stopped
     ports:
       - "${VALKEY_PORT}"
+    environment:
+      - VALKEY_MAXMEMORY=256mb
     environment:
       - VALKEY_MAXMEMORY=256mb
     logging: *logging
